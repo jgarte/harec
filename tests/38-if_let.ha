@@ -96,6 +96,16 @@ fn misc() void = {
 	if (let _: int = q) {
 		void;
 	} else abort();
+
+	let q: (int | void) = void;
+	if (let _: int = q) {
+		abort();
+	};
+
+	let x: (int | void) = void;
+	if (let q: void = x) {
+		void;
+	} else abort();
 };
 
 export fn main() void = {

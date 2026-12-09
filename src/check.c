@@ -2570,6 +2570,7 @@ check_expr_if_let(struct context *ctx,
 	struct expression *init = xcalloc(1, sizeof(struct expression));
 	check_expression(ctx, abinding->initializer, init, NULL);
 	expr->_if.initializer = init;
+	expr->_if.type = type;
 
 	// Process true branch w/binding and a new scope
 	scope_push(&ctx->scope, SCOPE_IF);

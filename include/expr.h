@@ -289,7 +289,8 @@ struct expression_if {
 		struct expression *cond;
 		// EXPR_IF_LET
 		struct {
-			const struct scope_object *object;
+			const struct scope_object *object; // NULL if not bound
+			const struct type *type;
 			struct expression *initializer;
 		};
 	};
